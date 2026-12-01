@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="90-day AI Engineer roadmap by Mahendra Singh: batch calendars, 12 weekly projects, videos, 92-day tracker and an AI tutor.">
+<meta name="description" content="90-day AI Engineer roadmap by Mahendra Singh: self-paced plan, 12 weekly projects, videos, 92-day tracker and an AI tutor.">
 <meta name="author" content="Mahendra Singh">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>90 Days to AI Engineer · Ship Every Friday</title>
@@ -123,6 +123,28 @@ ul.clean{margin:0;padding-left:1.1em;display:grid;gap:6px}
 .vid a:hover{color:var(--accent);text-decoration:underline}
 .vid a::before{content:"▶";font-size:.7em;color:var(--yt)}
 .vid .note{font-size:.88rem;color:var(--muted)}
+.vid{grid-template-columns:auto 132px minmax(0,1fr)!important;align-items:center!important}
+.vthumb{all:unset;cursor:pointer;position:relative;width:132px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:linear-gradient(135deg,#c4302b,#7a1d1a);display:grid;place-items:center}
+.vthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.vthumb i{position:absolute;inset:auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.65);color:#fff;font-style:normal;font-size:.8rem;transition:transform .2s}
+.vthumb:hover i{transform:scale(1.15);background:#c4302b}
+.vthumb:focus-visible,.vtitle:focus-visible{outline:2px solid var(--oct);outline-offset:2px}
+.vt-pl{color:#fff;font-size:1.2rem;display:grid;place-items:center;line-height:1.1}
+.vt-pl small{font:600 .62rem var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.vtitle{all:unset;cursor:pointer;font-weight:600;color:var(--fg)}
+.vtitle:hover{color:var(--accent);text-decoration:underline}
+.vyt{display:inline-block;margin-top:4px;font:.72rem var(--mono);color:var(--muted)}
+.vid a.vyt::before{content:none}
+.vid.watched .vtitle{color:var(--muted)}
+@media (max-width:560px){.vid{grid-template-columns:auto 96px minmax(0,1fr)!important}.vthumb{width:96px}}
+.vp{position:fixed;inset:0;z-index:78;background:rgba(5,9,13,.88);display:grid;place-items:center;padding:16px}
+.vp-in{width:min(1100px,100%);display:grid;gap:12px}
+.vp-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.vp-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vp-bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;color:#e8eef3}
+.vp-bar b{margin-right:auto;font:700 1rem var(--display)}
+.vp-bar .btn{font-size:.85rem}
+.vp-bar a{color:#9fe0e0;font-size:.85rem}
 .vid.watched a{color:var(--muted)}
 .check{display:flex;gap:10px;align-items:center;font-weight:600;cursor:pointer}
 .check input{accent-color:var(--done);width:18px;height:18px}
@@ -182,6 +204,10 @@ td .url{font:.78rem var(--mono);color:var(--muted);word-break:break-all}
 .lockline svg{width:14px;height:14px;flex:none}
 .preview-note{font-size:.88rem;color:var(--oct);font-weight:600}
 .setup select{font:500 1rem var(--body);padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);width:100%}
+.startopts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sopt{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:9px 6px;border:1.5px solid var(--line);border-radius:9px;font:600 .88rem var(--body);background:var(--bg)}
+.sopt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.sopt:focus-visible{outline:2px solid var(--oct)}
 .batchfixed{background:var(--accent-soft);color:var(--fg);border-radius:8px;padding:10px 12px;font-size:.92rem}
 .err{font-size:.85rem;color:var(--yt)}
 .sync{display:grid;gap:8px}
@@ -591,6 +617,7 @@ a.btn{text-decoration:none}
 .pweek[open] summary{margin-bottom:6px}
 .pweek .wkn{font:600 .7rem var(--mono);color:var(--c);border:1px solid var(--c);border-radius:6px;padding:1px 6px;margin-right:4px}
 .pathlist{display:grid;gap:12px}
+.ptitle{font:700 .78rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:8px}
 .tabs2{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
 .tabs2 button{all:unset;cursor:pointer;padding:10px 14px;font:600 .95rem var(--body);color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px}
 .tabs2 button[aria-selected="true"]{color:var(--fg);border-color:var(--accent)}
@@ -631,6 +658,8 @@ a.btn{text-decoration:none}
 .rd-pn a small{font:600 .7rem var(--mono);color:var(--muted);text-transform:uppercase}
 .rd-pn a.nx{text-align:right;grid-column:2}
 .rd-load{padding:40px 0;color:var(--muted)}
+#rdFrame{display:block;width:100%;border:0;min-height:200px;background:transparent;margin-top:8px}
+.lesson{max-width:900px}
 @media (max-width:980px){.rd-grid{grid-template-columns:minmax(0,1fr)}.rd-side{display:none}}
 
 /* lesson content (classes from the course) */
@@ -714,7 +743,7 @@ a.btn{text-decoration:none}
     <div class="gate-copy">
       <a class="badge" href="#" onclick="return false"><b>NEW</b>1,544 free lessons now built into the plan</a>
       <h1 id="gateTitle">90 days to become an <span class="shiny">AI engineer.</span></h1>
-      <p class="lede">Just type your name to start. You get your batch calendar, 12 weekly projects, 1,544 lessons and an AI tutor that knows which week you're on.</p>
+      <p class="lede">Just type your name to start. You get your own 92-day calendar, 12 weekly projects, 1,544 lessons and an AI tutor that knows which week you're on.</p>
       <div class="gate-feats">
         <div><b data-count="12">12</b><span>projects you ship</span></div>
         <div><b data-count="92">92</b><span>day tracker</span></div>
@@ -812,21 +841,21 @@ a.btn{text-decoration:none}
     </div>
     <aside class="today" aria-live="polite">
       <div id="setupBox" class="setup" hidden>
-        <p class="eyebrow">Step 3 · Join your batch</p>
-        <h3>Which batch are you in?</h3>
+        <p class="eyebrow">Step 3 · Pick your Day 1</p>
+        <h3>When do you want to start?</h3>
         <label for="nameIn">Your name (shown on your plan)
           <input id="nameIn" type="text" maxlength="40" placeholder="e.g. Priya" autocomplete="given-name"></label>
-        <label for="batchIn" id="batchLabel">Your batch
-          <select id="batchIn"></select></label>
-        <p class="batchfixed" id="batchFixed" hidden></p>
-        <p class="err" id="setupErr" hidden></p>
-        <button class="btn" id="lockBtn" type="button">Join this batch</button>
-        <div class="confirm" id="confirmBox" hidden>
-          <span id="confirmText"></span>
-          <span>Once you join, your batch can't be changed. All 12 weeks and ship dates follow your batch calendar.</span>
-          <div class="btns"><button class="btn" id="confirmYes" type="button">Yes, lock it</button><button class="btn ghost" id="confirmNo" type="button">Go back</button></div>
+        <div class="startopts" role="group" aria-label="Start day">
+          <button type="button" class="sopt" data-start="today" aria-pressed="true">Today</button>
+          <button type="button" class="sopt" data-start="monday" aria-pressed="false">Next Monday</button>
+          <button type="button" class="sopt" data-start="pick" aria-pressed="false">Pick a date</button>
         </div>
-        <p class="preview-note">Batch dates are set by your teacher. Until you join, the plan below is a preview of the selected batch.</p>
+        <label for="startIn" id="startPick" hidden>Your Day 1
+          <input id="startIn" type="date"></label>
+        <p class="batchfixed" id="startInfo"></p>
+        <p class="err" id="setupErr" hidden></p>
+        <button class="btn" id="lockBtn" type="button">Start my 90 days →</button>
+        <p class="preview-note" style="color:var(--muted);font-weight:500">You learn at your own pace. Your weeks and project dates count from your Day 1, and you can change it later.</p>
       </div>
       <div id="statusBox" style="display:grid;gap:12px">
         <p class="eyebrow" id="planOwner">Where you are today</p>
@@ -838,7 +867,7 @@ a.btn{text-decoration:none}
         <div class="row"><span>Videos watched + projects shipped</span><span id="donePct" class="mono"></span></div>
         <div class="bar" aria-hidden="true"><i id="zhBar" style="width:0;background:var(--nov)"></i></div>
         <div class="row"><span>Course lessons read</span><span id="zhPct" class="mono"></span></div>
-        <p class="lockline" id="lockLine" hidden><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 7V5a4 4 0 1 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 1 0-4 0v2z"/></svg><span id="lockText"></span></p>
+        <p class="lockline" id="lockLine" hidden><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 7V5a4 4 0 1 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 1 0-4 0v2z"/></svg><span id="lockText"></span> <button type="button" class="linkbtn" id="changeStart" style="font-size:.8rem">Change</button></p>
         <button class="btn" id="jumpNow" type="button">Open this week</button>
       </div>
     </aside>
@@ -943,7 +972,7 @@ a.btn{text-decoration:none}
 <div class="view" data-view="learn">
   <div id="learnHub">
     <div class="page-head"><p class="eyebrow">Lessons</p><h1>Learn it here, step by step</h1>
-      <p class="lede">1,544 lessons from the free course <i>AI from Zero to Hero</i>, readable right on this site. Start with <b>My path</b>: it shows only the lessons you need, in order.</p></div>
+      <p class="lede">Your lessons and videos, week by week, all playable right here. Start with <b>My path</b>: it shows only what you need, in order. The full library has 1,544 lessons from the free course <i>AI from Zero to Hero</i>.</p></div>
     <div class="tabs2" role="tablist" aria-label="Lesson views">
       <button type="button" role="tab" data-tab="path" aria-selected="true">My path</button>
       <button type="button" role="tab" data-tab="all" aria-selected="false">All 1,544 lessons</button>
@@ -970,7 +999,8 @@ a.btn{text-decoration:none}
       <aside class="rd-side" id="rdSide" aria-label="Lessons in this phase"></aside>
       <article class="lesson" id="rdArticle">
         <header class="rd-head" id="rdHead"></header>
-        <div class="prose" id="rdBody"></div>
+        <p class="rd-load" id="rdMsg" hidden></p>
+        <div id="rdBody"></div>
         <footer class="rd-foot" id="rdFoot"></footer>
       </article>
     </div>
@@ -992,7 +1022,7 @@ a.btn{text-decoration:none}
     <div class="box sync" id="sync">
       <p class="eyebrow" id="syncEyebrow">Your progress lives in this browser</p>
       <h3>Move to another phone or laptop</h3>
-      <p style="font-size:.93rem;color:var(--muted)" id="syncText">Your batch, ticks and tracker are saved on this device only. Copy your progress code here and paste it on the other device to continue there.</p>
+      <p style="font-size:.93rem;color:var(--muted)" id="syncText">Your Day 1, ticks and tracker are saved on this device only. Copy your progress code here and paste it on the other device to continue there.</p>
       <div class="btns"><button class="btn ghost" id="exportBtn" type="button">Show my progress code</button><button class="btn ghost" id="importToggle" type="button">I have a code</button></div>
       <textarea id="syncArea" aria-label="Progress code" hidden></textarea>
       <div class="btns"><button class="btn" id="copyCode" type="button" hidden>Copy code</button><button class="btn" id="importBtn" type="button" hidden>Load this code</button></div>
@@ -1005,7 +1035,7 @@ a.btn{text-decoration:none}
   <nav class="subnav" aria-label="Jump to"><a href="#/resources/videos">Videos</a><a href="#/resources/campusx">CampusX playlists</a><a href="#/resources/gallery">Diagrams</a><a href="#/resources/roadmaps">Roadmaps</a><a href="#/resources/stack">What to learn &amp; skip</a><a href="#/resources/resources">Free resources</a><a href="https://www.certiva.co.in/" target="_blank" rel="noopener">Certification practice ↗</a></nav></div>
   <section id="videos">
     <div class="sec-head"><p class="eyebrow">Video library</p><h2>All 24 videos from the roadmap</h2>
-    <p class="lede">Every YouTube link from the article in one table. Filter by month of your plan or copy a link to share with your batch.</p></div>
+    <p class="lede">Every YouTube link from the article in one table. Filter by month of your plan or copy a link to share with a friend.</p></div>
     <div class="lib-tools" role="group" aria-label="Filter videos">
       <button type="button" data-f="all" aria-pressed="true">All</button>
       <button type="button" data-f="0" aria-pressed="false">Month 1</button>
@@ -1128,6 +1158,12 @@ a.btn{text-decoration:none}
     <span class="chat-note">The tutor knows your current week and plan. It can make mistakes, so check code before you run it.</span>
   </form>
 </section>
+<div class="vp" id="vp" role="dialog" aria-modal="true" aria-labelledby="vpTitle" hidden>
+  <div class="vp-in">
+    <div class="vp-frame" id="vpFrame"></div>
+    <div class="vp-bar"><b id="vpTitle"></b><button class="btn" type="button" id="vpDone">✓ Mark as watched</button><a id="vpYt" href="#" target="_blank" rel="noopener">Open on YouTube ↗</a><button class="btn ghost" type="button" id="vpClose" style="color:#fff;border-color:#fff6">Close ✕</button></div>
+  </div>
+</div>
 <div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Picture" hidden>
   <button class="chat-x lbx-x" type="button" id="lbxX" aria-label="Close">×</button>
   <button class="lbx-nav prev" type="button" id="lbxPrev" aria-label="Previous picture">‹</button>
@@ -1145,7 +1181,7 @@ a.btn{text-decoration:none}
     </div>
     <div class="kpis" id="admKpis"></div>
     <p class="credit-note" id="admNote"></p>
-    <div class="lib"><table><thead><tr><th>Student</th><th>Location (entered)</th><th>Joined from (detected)</th><th>Batch</th><th>Progress</th><th>Joined</th><th>Last seen</th></tr></thead><tbody id="admBody"></tbody></table></div>
+    <div class="lib"><table><thead><tr><th>Student</th><th>Location (entered)</th><th>Joined from (detected)</th><th>Day 1</th><th>Progress</th><th>Joined</th><th>Last seen</th></tr></thead><tbody id="admBody"></tbody></table></div>
   </div>
 </div>
 
@@ -1222,7 +1258,7 @@ const W=[
      ["The Best Way To Launch Your Startup (Kat Mañalac, YC)",YT("u36A-YTxiOw"),"The many ways to launch a product and get attention for it."]]}
 ];
 const MONTHS=[["Month 1","Speak the language","oct"],["Month 2","Build things that think","nov"],["Month 3","Ship like a pro","dec"]];
-const W0=["Install Python, VS Code or Cursor, and Git","Create a GitHub repo called 90-day-ai-engineer","Get an API key from one model provider plus one free-tier alternative","Post \"I'm in\" with #90DayAIEngineer","Join your batch (Start here, step 3)"];
+const W0=["Install Python, VS Code or Cursor, and Git","Create a GitHub repo called 90-day-ai-engineer","Get an API key from one model provider plus one free-tier alternative","Post \"I'm in\" with #90DayAIEngineer","Pick your Day 1 (Start here, step 3)"];
 const RES=[
  ["Videos",[["Intro to Large Language Models (Karpathy)",YT("zjkBMFhNj_g")],["Deep Dive into LLMs like ChatGPT (Karpathy, 3h31m)",YT("7xTGNNLPyMI")],["Neural Networks: Zero to Hero (Karpathy)","https://karpathy.ai/zero-to-hero.html"],["3Blue1Brown neural networks + transformers playlist","https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi"]]],
  ["Courses",[["Hugging Face LLM Course","https://huggingface.co/learn/llm-course/chapter1/1"],["Hugging Face Agents Course","https://huggingface.co/learn/agents-course/unit0/introduction"],["DeepLearning.AI Short Courses","https://www.deeplearning.ai/short-courses/"],["fast.ai Practical Deep Learning for Coders","https://course.fast.ai"]]],
@@ -1295,27 +1331,11 @@ const parseISO=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");return m?new 
 const addDays=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const fmt=d=>d.toLocaleDateString("en-IN",{day:"numeric",month:"short"});
 const fmtLong=d=>d.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
-// ================= TEACHER SETTINGS =================
-// Batch calendars. Students can only join one of these, so nobody can invent
-// their own dates (not even in an incognito window). Add, edit or remove rows.
-// id: letters, digits and dashes only. Share a direct link as  yoursite.com/#oct-2026
-const BATCHES=[
-  {id:"oct-2026",name:"October 2026 batch",start:"2026-10-01"},
-  {id:"oct-15-2026",name:"Mid-October 2026 batch",start:"2026-10-15"},
-  {id:"nov-2026",name:"November 2026 batch",start:"2026-11-01"}
-];
-// Students can join a batch until this many days after its Day 1.
-const JOIN_WINDOW_DAYS=14;
-// ====================================================
-const batchById=id=>BATCHES.find(b=>b.id===id)||null;
-const openBatches=()=>BATCHES.filter(b=>{const d=parseISO(b.start);return d&&today<=addDays(d,JOIN_WINDOW_DAYS)});
-// A batch link (yoursite/#nov-2026) is remembered for this visit, so moving between pages keeps it.
-const hashBatch=()=>{const h=(location.hash||"").slice(1);let b=batchById(h);
-  try{if(b)sessionStorage.setItem("ae90-batchlink",b.id);else b=batchById(sessionStorage.getItem("ae90-batchlink")||"")}catch(e){}
-  return b};
-let previewBatch=null;
+// Self-paced: every student picks their own Day 1 (no batches).
+const batchById=()=>null;
+let previewStart=null; // the date shown while the student is still choosing
 const locked=()=>!!parseISO(S.start);
-const start=()=>parseISO(S.start)||(previewBatch&&parseISO(previewBatch.start))||today;
+const start=()=>parseISO(S.start)||previewStart||today;
 const dayNum=()=>Math.floor((today-start())/864e5)+1;
 const weekOfDay=n=>{for(let i=0;i<12;i++)if(n-1<OFF[i]+L[i])return i;return 11};
 const weekRange=i=>`${fmt(addDays(start(),OFF[i]))} – ${fmt(addDays(start(),OFF[i]+L[i]-1))}`;
@@ -1327,8 +1347,8 @@ function renderToday(){
   $("setupBox").hidden=locked();
   $("statusBox").hidden=!locked();
   $("lockLine").hidden=!locked();
-  $("planOwner").textContent=locked()?`${S.name?S.name+"'s":"Your"} plan`:"Preview · where you'd be today";
-  if(locked())$("lockText").textContent=`${(batchById(S.batch)||{}).name||"Your plan"} · Day 1 ${fmtLong(s)} · locked`;
+  $("planOwner").textContent=locked()?`${S.name?S.name+"'s":"Your"} plan`:"Preview of your plan";
+  if(locked())$("lockText").textContent=`Your Day 1: ${fmtLong(s)}`;
   $("heroEyebrow").textContent=`#90DayAIEngineer · ${fmt(s)} → ${fmt(end)}${locked()?"":" (preview)"}`;
   document.querySelectorAll("td.wk[data-wr]").forEach(td=>{const [a,b]=td.dataset.wr.split("-").map(Number);
     td.innerHTML=`W${a+1}–W${b+1}<small>${fmt(addDays(s,OFF[a]))} – ${fmt(addDays(s,OFF[b]+L[b]-1))}</small>`});
@@ -1344,35 +1364,39 @@ function renderToday(){
   $("dayPct").textContent=Math.round(p*100)+"%";
 }
 
-// ---- batch setup & lock ----
+// ---- choose your own Day 1 ----
 function setupBatch(){
-  const sel_=$("batchIn"),ni=$("nameIn"),fixed=hashBatch();
-  if(S.name)ni.value=S.name;else if(window.Auth&&Auth.user)ni.value=Auth.user.name||"";
-  const list=fixed?[fixed]:openBatches();
-  if(fixed){
-    $("batchLabel").hidden=true;$("batchFixed").hidden=false;
-    $("batchFixed").innerHTML=`You're joining <b>${esc(fixed.name)}</b>. Day 1: ${esc(fmtLong(parseISO(fixed.start)))}.`;
+  const ni=$("nameIn"),di=$("startIn");
+  if(S.name)ni.value=S.name;else if(window.Auth&&Auth.user)ni.value=(Auth.user.name||"").split(" ")[0];
+  di.min=iso(addDays(today,-60));di.max=iso(addDays(today,90));di.value=iso(today);
+  let mode="today";
+  const nextMon=()=>{const d=new Date(today);d.setDate(d.getDate()+((8-d.getDay())%7||7));return d};
+  const chosen=()=>mode==="today"?today:mode==="monday"?nextMon():parseISO(di.value);
+  function show(){
+    document.querySelectorAll(".sopt").forEach(b=>b.setAttribute("aria-pressed",b.dataset.start===mode));
+    $("startPick").hidden=mode!=="pick";
+    const d=chosen();previewStart=d||null;
+    $("startInfo").innerHTML=d?`Day 1: <b>${esc(fmtLong(d))}</b> · Day 92: ${esc(fmtLong(addDays(d,91)))}`:"Pick a date.";
+    everything();
   }
-  sel_.innerHTML=list.length?list.map(b=>`<option value="${esc(b.id)}">${esc(b.name)} · starts ${esc(fmt(parseISO(b.start)))}</option>`).join("")
-    :`<option value="">No batch is open right now</option>`;
-  previewBatch=list[0]||null;
-  sel_.onchange=()=>{previewBatch=batchById(sel_.value);everything()};
-  let pending=null;
+  document.querySelectorAll(".sopt").forEach(b=>b.onclick=()=>{mode=b.dataset.start;show();if(mode==="pick")di.focus()});
+  di.onchange=show;
   $("lockBtn").onclick=()=>{
-    const b=fixed||batchById(sel_.value),err=$("setupErr");
-    if(!b){err.textContent="No batch is open to join right now. Ask your teacher for your batch link.";err.hidden=false;return}
-    if(!ni.value.trim()){err.textContent="Enter your name first.";err.hidden=false;ni.focus();return}
-    err.hidden=true;pending=b;const d=parseISO(b.start);
-    $("confirmText").innerHTML=`<b>${esc(b.name)}</b><br>Day 1: ${esc(fmtLong(d))} · Day 92: ${esc(fmtLong(addDays(d,91)))}`;
-    $("confirmBox").hidden=false;$("lockBtn").hidden=true;
+    const d=chosen(),err=$("setupErr");
+    if(!ni.value.trim()){err.textContent="Type your name first.";err.hidden=false;ni.focus();return}
+    if(!d){err.textContent="Pick a start date.";err.hidden=false;return}
+    err.hidden=true;
+    S.start=iso(d);delete S.batch;S.name=ni.value.trim().slice(0,40);S.lockedAt=iso(today);save();
+    previewStart=null;sel=curWeek();everything();
+    if(window.FX)FX.confetti($("jumpNow"));
   };
-  $("confirmNo").onclick=()=>{$("confirmBox").hidden=true;$("lockBtn").hidden=false;pending=null};
-  $("confirmYes").onclick=()=>{
-    if(!pending||locked())return;
-    S.start=pending.start;S.batch=pending.id;S.name=ni.value.trim().slice(0,40);S.lockedAt=iso(today);save();
-    $("confirmBox").hidden=true;$("lockBtn").hidden=false;
-    sel=curWeek();everything();
+  $("changeStart").onclick=()=>{
+    if(!confirm("Change your Day 1? Your ticks stay; your week and project dates move to the new date."))return;
+    mode="pick";di.value=S.start||iso(today);delete S.start;save();show();
+    $("setupBox").scrollIntoView({behavior:"smooth",block:"center"});
   };
+  previewStart=today;
+  $("startInfo").innerHTML=`Day 1: <b>${esc(fmtLong(today))}</b> · Day 92: ${esc(fmtLong(addDays(today,91)))}`;
 }
 
 function bindChecks(root){
@@ -1384,7 +1408,11 @@ function bindChecks(root){
     refresh();
   }));
 }
-const vidRow=(t,u,note,k)=>`<div class="vid${S[k]?" watched":""}"><input type="checkbox" id="${k}" data-k="${k}" ${S[k]?"checked":""} aria-label="Watched: ${esc(t)}"><div><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>${note?`<div class="note">${esc(note)}</div>`:""}</div></div>`;
+// YouTube helpers: videos play inside the site (Player below); thumbnails come from YouTube.
+const ytId=u=>{const m=/[?&]v=([\w-]{11})|youtu\.be\/([\w-]{11})|embed\/([\w-]{11})/.exec(u||"");return m?(m[1]||m[2]||m[3]):null};
+const ytList=u=>{const m=/[?&]list=([\w-]+)/.exec(u||"");return m?m[1]:null};
+const vidThumb=u=>{const id=ytId(u);return id?`<img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy">`:`<span class="vt-pl">▶<small>Playlist</small></span>`};
+const vidRow=(t,u,note,k)=>`<div class="vid${S[k]?" watched":""}"><input type="checkbox" id="${k}" data-k="${k}" ${S[k]?"checked":""} aria-label="Watched: ${esc(t)}"><button type="button" class="vthumb" data-play="${esc(u)}" data-vk="${k}" data-vt="${esc(t)}" aria-label="Play: ${esc(t)}">${vidThumb(u)}<i aria-hidden="true">▶</i></button><div><button type="button" class="vtitle" data-play="${esc(u)}" data-vk="${k}" data-vt="${esc(t)}">${esc(t)}</button>${note?`<div class="note">${esc(note)}</div>`:""}<a class="vyt" href="${u}" target="_blank" rel="noopener" data-noplay>Open on YouTube ↗</a></div></div>`;
 
 function renderQuarter(){
   const q=$("quarter"),n=dayNum(),cw=curWeek();
@@ -1470,7 +1498,7 @@ function renderTracker(){
     for(let k=0;k<L[i];k++){const di=OFF[i]+k,key="t"+di,dt=addDays(s,di),future=di+1>n;
       cells+=`<button type="button" class="day${S[key]?" x":""}${di+1===n?" today":""}${future?" future":""}" data-k="${key}" aria-pressed="${!!S[key]}" ${future||!locked()?"disabled":""} title="Day ${di+1} · ${fmtLong(dt)}" aria-label="Day ${di+1}, ${fmtLong(dt)}">${dt.getDate()}<small>${fmt(dt).split(" ")[1]||""}</small></button>`}
     return `<div class="wrow ${MONTHS[w.m][2]}"><span class="lbl">W${String(i+1).padStart(2,"0")}<span>${esc(w.ship)}</span></span><div class="cellsrow">${cells}</div></div>`}).join("")+
-    (locked()?"":`<p class="preview-note">Join your batch first (Start here, step 3) to start crossing off days.</p>`);
+    (locked()?"":`<p class="preview-note">Pick your Day 1 first (Start here, step 3) to start crossing off days.</p>`);
   t.querySelectorAll(".day:not([disabled])").forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(S[k])delete S[k];else S[k]=1;save();b.classList.toggle("x",!!S[k]);b.setAttribute("aria-pressed",!!S[k]);streaks()});
   streaks();
 }
@@ -1500,8 +1528,7 @@ $("importToggle").onclick=()=>{const a=$("syncArea");a.value="";a.readOnly=false
 $("copyCode").onclick=()=>{const a=$("syncArea");try{navigator.clipboard.writeText(a.value).then(()=>$("syncMsg").textContent="Code copied. Paste it on your other device.",()=>{a.select();$("syncMsg").textContent="Code selected; press Ctrl+C."})}catch(e){a.select()}};
 $("importBtn").onclick=()=>{
   let o;try{o=decode($("syncArea").value)}catch(e){$("syncMsg").textContent="That code isn't valid. Copy the whole code, starting with AE90:";return}
-  if(o.start&&!locked()&&!BATCHES.some(b=>b.start===o.start)&&o.start!==S.start){$("syncMsg").textContent="This code belongs to a batch that no longer exists on this site.";return}
-  if(locked()&&o.start&&o.start!==S.start){$("syncMsg").textContent=`This device is already in a batch starting ${fmtLong(start())}, so a code with a different start can't be loaded.`;return}
+  if(locked()&&o.start&&o.start!==S.start){$("syncMsg").textContent=`This device already has a plan starting ${fmtLong(start())}. Use "Change" next to your Day 1 first if you want to load a plan with a different start.`;return}
   S=o;save();if(window.Auth)Auth.queueSync(true);$("syncArea").hidden=true;$("importBtn").hidden=true;$("syncMsg").textContent="Progress loaded.";sel=curWeek();everything();renderW0();
 };
 
@@ -1522,7 +1549,7 @@ function everything(){renderToday();renderTracker();renderAll()}
 $("jumpNow").onclick=()=>{sel=curWeek();renderAll();location.hash="#/plan/plan"};
 const rb=$("reset");let armed=false;
 rb.onclick=()=>{if(!armed){armed=true;rb.textContent="Click again to clear your ticks";setTimeout(()=>{armed=false;rb.textContent="Clear all my ticks"},3000);return}
-  S={start:S.start,batch:S.batch,name:S.name,lockedAt:S.lockedAt};save();if(window.Auth)Auth.queueSync(true);armed=false;rb.textContent="Clear all my ticks";$("resetMsg").textContent="Ticks cleared. Your batch stays locked.";renderW0();everything()};
+  S={start:S.start,batch:S.batch,name:S.name,lockedAt:S.lockedAt};save();if(window.Auth)Auth.queueSync(true);armed=false;rb.textContent="Clear all my ticks";$("resetMsg").textContent="Ticks cleared. Your Day 1 stays the same.";renderW0();everything()};
 
 // Runs once the student has signed in (see Auth below).
 let booted=false;
@@ -1551,7 +1578,7 @@ const tutor=(()=>{
     const n=dayNum(),w=curWeek(),W_=W[w];
     return [
       `Student name: ${S.name||"not given"}`,
-      `Start date: ${locked()?fmtLong(start()):"not locked yet"}`,
+      `Start date: ${locked()?fmtLong(start()):"not chosen yet"}`,
       `Today: Day ${Math.max(0,Math.min(n,92))} of 92`,
       `Current week: Week ${w+1} – ${W_.title}. Learn: ${W_.learn} Ship: ${W_.ship} – ${W_.shipDesc}`,
       `Videos this week: ${W_.v.map(v=>v[0]).join("; ")}`,
@@ -1606,7 +1633,7 @@ ${context()}`;
     if(msgs.childElementCount)return;
     const w=curWeek();
     const how=canChatHere()?"Ask me any doubt right here.":"Type your doubt and I'll open it in **your own Claude** (sign in there with your account), already filled in with your week and project. No API key needed.";
-    const b=bubble("bot",md(`Hi${S.name?" "+S.name:""}! I'm your AI tutor. ${locked()?`You're on **Week ${w+1}: ${W[w].title}**.`:"Join your batch at the top so I know which week you're on."} ${how}`));
+    const b=bubble("bot",md(`Hi${S.name?" "+S.name:""}! I'm your AI tutor. ${locked()?`You're on **Week ${w+1}: ${W[w].title}**.`:"Pick your Day 1 on the Start here page so I know which week you're on."} ${how}`));
     const c=document.createElement("div");c.className="chips";
     [`Explain Week ${w+1} in simple words`,"Help me plan today's 2 hours","Give me a hint for this week's project","I'm stuck on an error"].forEach(q=>{const x=document.createElement("button");x.type="button";x.textContent=q;x.onclick=()=>{c.remove();ask(q)};c.appendChild(x)});
     b.appendChild(c);
@@ -1855,7 +1882,7 @@ const Auth=(()=>{
 
   async function listUsers(){
     if(cloud){
-      const {data,error}=await sb.from("profiles").select("id,email,name,city,state,country,det_city,det_region,det_country,timezone,batch,pct,lessons,days,shipped,created_at,last_seen").order("created_at",{ascending:false});
+      const {data,error}=await sb.from("profiles").select("id,email,name,city,state,country,det_city,det_region,det_country,timezone,batch,progress,pct,lessons,days,shipped,created_at,last_seen").order("created_at",{ascending:false});
       if(error)throw new Error(error.message);return data||[];
     }
     return Object.values(localUsers()).map(pub).sort((a,b)=>String(b.created_at).localeCompare(a.created_at));
@@ -1949,7 +1976,7 @@ function enter(){
   $("mwName").textContent=u.name||"";$("mwEmail").textContent=u.email||"";$("mwEmail").hidden=!u.email;
   const loc=[u.city,u.state,u.country].filter(Boolean).join(", ");$("mwLoc").textContent=loc?"📍 "+loc:"";
   $("adminBtn").hidden=!Auth.isAdmin();
-  if(Auth.cloud){$("syncEyebrow").textContent="Synced to your account";$("syncText").textContent="You're signed in, so your batch, ticks and tracker follow you to any device automatically. The progress code below is a backup."}
+  if(Auth.cloud){$("syncEyebrow").textContent="Synced to your account";$("syncText").textContent="You're signed in, so your Day 1, ticks and tracker follow you to any device automatically. The progress code below is a backup."}
   boot();Auth.queueSync(true);
   FX.afterBoot();
   Router.go();
@@ -1967,7 +1994,7 @@ $("adminBtn").onclick=()=>{$("meMenu").hidden=true;Admin.open()};
   $("themeBtn").onclick=()=>{
     const dark=root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
     root.dataset.theme=dark?"light":"dark";try{localStorage.setItem("ae90-theme",root.dataset.theme)}catch(e){}
-    FX.recolor();
+    FX.recolor();if(window.Reader)Reader.syncTheme();
   };
 })();
 
@@ -2144,7 +2171,7 @@ const Admin=(()=>{
     const ts=top(cnt(rows,"state")),avg=rows.length?Math.round(rows.reduce((a,u)=>a+(+u.pct||0),0)/rows.length):0;
     $("admKpis").innerHTML=[[rows.length,"students"],[rows.filter(u=>new Date(u.created_at)>wk).length,"joined in the last 7 days"],[rows.filter(u=>new Date(u.last_seen)>wk).length,"active in the last 7 days"],[Object.keys(cnt(rows,"country")).length,"countries"],[ts?ts[0]:"—",ts?`top state · ${ts[1]} students`:"top state"],[avg+"%","average progress"]]
       .map(k=>`<div class="kpi"><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join("");
-    $("admBody").innerHTML=r.map(u=>`<tr><td><b>${esc(u.name||"—")}</b><small>${esc(u.email||"")}</small></td><td>${esc(loc(u))}</td><td>${esc(dloc(u))}${u.timezone?`<small>${esc(u.timezone)}</small>`:""}</td><td>${esc((batchById(u.batch)||{}).name||u.batch||"not joined")}</td><td><span class="pbar"><i style="width:${+u.pct||0}%"></i></span>${+u.pct||0}%<small>${+u.shipped||0} shipped · ${+u.lessons||0} lessons · ${+u.days||0} days</small></td><td>${when(u.created_at)}</td><td>${ago(u.last_seen)}</td></tr>`).join("")||`<tr><td colspan="7">No students match.</td></tr>`;
+    $("admBody").innerHTML=r.map(u=>`<tr><td><b>${esc(u.name||"—")}</b><small>${esc(u.email||"")}</small></td><td>${esc(loc(u))}</td><td>${esc(dloc(u))}${u.timezone?`<small>${esc(u.timezone)}</small>`:""}</td><td>${u.progress&&u.progress.start?esc(u.progress.start):"not started"}</td><td><span class="pbar"><i style="width:${+u.pct||0}%"></i></span>${+u.pct||0}%<small>${+u.shipped||0} shipped · ${+u.lessons||0} lessons · ${+u.days||0} days</small></td><td>${when(u.created_at)}</td><td>${ago(u.last_seen)}</td></tr>`).join("")||`<tr><td colspan="7">No students match.</td></tr>`;
   }
   async function load(){
     $("admNote").textContent="Loading…";
@@ -2222,8 +2249,8 @@ const Home=(()=>{
       {done:true,h:"Enter your name",p:`You're in as <b>${esc(u.name||"")}</b>.`},
       {done:!!S.level,h:"Tell us where you're starting",p:S.level?`You chose <b>${LEVELS[S.level][1]}</b>. You can change this anytime.`:"This decides which lessons you see first. Pick the one that sounds most like you.",
         extra:`<div class="levels">${Object.entries(LEVELS).map(([k,v])=>`<button type="button" class="lvl" data-level="${k}" aria-pressed="${S.level===k}"><i aria-hidden="true">${v[0]}</i><b>${v[1]}</b><span>${v[2]}</span></button>`).join("")}</div>`},
-      {done:locked(),h:"Join your batch",p:locked()?`You're in <b>${esc((batchById(S.batch)||{}).name||"your batch")}</b>. Day 1 is ${esc(fmtLong(start()))}.`:"Your batch sets your calendar: which week you're in and when each project is due. Pick it in the box at the top of this page.",
-        btn:locked()?"":`<a class="btn" href="#/home/setupBox">Choose my batch ↑</a>`},
+      {done:locked(),h:"Pick your Day 1",p:locked()?`Your Day 1 is <b>${esc(fmtLong(start()))}</b>. You learn at your own pace from there.`:"Choose the day you start: today, next Monday or any date. Your weeks and project dates count from it.",
+        btn:locked()?"":`<a class="btn" href="#/home/setupBox">Pick my Day 1 ↑</a>`},
       {done:anyDone,h:"Read your first lesson",p:nm?(anyDone?`Next up: <b>${esc(nm.title)}</b> (${nm.min} min).`:`Your first lesson: <b>${esc(nm.title)}</b> (${nm.min} min). It opens right here on the site.`):"You've read every lesson in your path. Amazing!",
         btn:nm?`<a class="btn" href="#/lesson/${nx}">${anyDone?"Continue":"Start lesson 1"} →</a><a class="btn ghost" href="#/learn">See all my lessons</a>`:""}
     ];
@@ -2269,12 +2296,17 @@ const Path=(()=>{
     if(!S.level)parts.push(`<div class="fnd"><p><b>Tip:</b> <a href="#/home/startHere">choose your level</a> and this list adapts to you.</p></div>`);
     if(S.level==="new"){const all=FOUND.flatMap(g=>g[2]);
       parts.push(`<details class="pweek" ${all.some(id=>!isDone(id))?"open":""}><summary><span>Foundations <span class="pc">· before Week 1</span></span><span class="pc">${all.filter(isDone).length}/${all.length}</span></summary>${all.map((id,j)=>lcard(id,j+1,id===nx)).join("")}</details>`)}
-    W.forEach((w,i)=>{const z=ZH[i],ids=z.l.map(x=>x[0]),d=ids.filter(isDone).length,open=ids.includes(nx)||(!nx&&i===cw);
-      parts.push(`<details class="pweek ${MONTHS[w.m][2]}" ${open?"open":""}><summary><span><span class="wkn">W${i+1}</span>${esc(w.title)}</span><span class="pc">${d}/${ids.length}${i===cw&&locked()?" · this week":""}</span></summary>
+    W.forEach((w,i)=>{const z=ZH[i],ids=z.l.map(x=>x[0]),vk=[...w.v.map((_,j)=>`v${i}-${j}`),...(CX[i]||[]).map((_,j)=>`c${i}-${j}`)],d=ids.filter(isDone).length+vk.filter(k=>S[k]).length,open=ids.includes(nx)||(!nx&&i===cw);
+      parts.push(`<details class="pweek ${MONTHS[w.m][2]}" ${open?"open":""}><summary><span><span class="wkn">W${i+1}</span>${esc(w.title)}</span><span class="pc">${d}/${ids.length+vk.length} done${i===cw&&locked()?" · this week":""}</span></summary>
+        <p class="ptitle">📖 Read</p>
         ${ids.map((id,j)=>lcard(id,j+1,id===nx)).join("")}
+        <p class="ptitle">▶ Watch</p>
+        <div class="vids">${w.v.map((v,j)=>vidRow(v[0],v[1],v[2],`v${i}-${j}`)).join("")}${(CX[i]||[]).map((v,j)=>vidRow(v[0],v[1],v[2],`c${i}-${j}`)).join("")}</div>
+        <p class="ptitle">🛠 Build &amp; practise</p>
         <div class="extras">${z.lab.map(x=>`<a class="xlink" href="#/lesson/${x[0]}"><em>Practice lab</em>${esc(x[2])}</a>`).join("")}${z.cs.map(x=>`<a class="xlink" href="#/lesson/${x[0]}"><em>Cheat sheet</em>${esc(x[2])}</a>`).join("")}${S.level==="pro"?deeperFor(i):""}<a class="xlink" href="#/plan/plan" data-week="${i}"><em>Project</em>${esc(w.ship)}</a></div></details>`)});
     el.innerHTML=`<div class="pathlist">${parts.join("")}</div>`;
     el.querySelectorAll("[data-week]").forEach(a=>a.addEventListener("click",()=>{sel=+a.dataset.week;renderAll()}));
+    bindChecks(el);
   }
   return {render};
 })();
@@ -2320,13 +2352,15 @@ const Tip=(()=>{
   document.addEventListener("focusout",hide);
   document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest(sel);if(t){show(t);setTimeout(hide,4000)}else hide()});
   addEventListener("scroll",hide,{passive:true});
-  return {hide};
+  return {hide,find};
 })();
 
-/* ---------------- lesson reader ---------------- */
+/* ---------------- lesson reader ----------------
+   Each lesson is shown inside course/reader.html, which uses the course's own stylesheet
+   (course/styles.css), fonts and code colours, so it looks exactly like AI from Zero to Hero.
+   Only the colours are taken from this site's theme. */
 const Reader=(()=>{
-  let cur=null,figs=null,katex=false;const baseTitle=document.title;
-  const loadScript=src=>new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+  let cur=null,frame=null,ready=null,wired=false;const baseTitle=document.title;
   // Lessons are stored in about 40 bundle files (course/part-NN.json) so the site can be uploaded
   // through the GitHub website (max 100 files per upload). course/map.json says which bundle holds each lesson.
   let mapP=null;const parts={};
@@ -2336,11 +2370,83 @@ const Reader=(()=>{
     return mapP.then(m=>{const n=m[id];if(!n)throw 0;const f=`course/part-${String(n).padStart(2,"0")}.json`;
       parts[f]=parts[f]||getJSON(f).catch(e=>{delete parts[f];throw e});return parts[f]}).then(o=>{if(!o[id])throw 0;return o[id]});
   }
-  function enhance(b){
-    if(!katex&&b.querySelector(".katex")){katex=true;const l=document.createElement("link");l.rel="stylesheet";l.href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css";document.head.appendChild(l)}
-    if(b.querySelector(".lesson-figure[data-figure]")){figs=figs||loadScript("course/figs.js");figs.then(()=>{if(window.mountLessonFigures)try{mountLessonFigures(b)}catch(e){}}).catch(()=>{})}
-    b.querySelectorAll("a[href^='http']").forEach(a=>{a.target="_blank";a.rel="noopener"});
-    b.querySelectorAll(".cx").forEach(x=>x.setAttribute("tabindex","0"));
+  function getFrame(){
+    if(ready)return ready;
+    frame=document.createElement("iframe");frame.id="rdFrame";frame.title="Lesson";frame.setAttribute("scrolling","no");
+    ready=new Promise(res=>{frame.onload=()=>res(frame)});
+    frame.src="course/reader.html";$("rdBody").appendChild(frame);
+    return ready;
+  }
+  const doc=()=>frame.contentDocument,win=()=>frame.contentWindow;
+  function syncTheme(){
+    if(!frame||!doc())return;
+    const cs=getComputedStyle(document.documentElement),v=n=>cs.getPropertyValue(n).trim();
+    const root=doc().documentElement;
+    const dark=document.documentElement.dataset.theme?document.documentElement.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme=dark?"dark":"light";
+    // this site's colours, the course's layout and fonts
+    [["--bg","--bg"],["--surface","--surface"],["--surface-2","--sunken"],["--ink","--fg"],["--muted","--muted"],["--line","--line"],["--line-strong","--line"],["--accent","--accent"],["--accent-soft","--accent-soft"]]
+      .forEach(([to,from])=>{const x=v(from);if(x)root.style.setProperty(to,x)});
+    root.style.setProperty("--accent-ink","#fff");
+  }
+  function fit(){if(!frame||!doc())return;const m=doc().getElementById("main");if(m)frame.style.height=Math.max(200,Math.ceil(m.getBoundingClientRect().height)+24)+"px"}
+  function wire(){
+    if(wired)return;wired=true;
+    const d=doc(),w=win();
+    new w.ResizeObserver(fit).observe(d.body);
+    d.addEventListener("load",fit,true); // images inside the lesson
+    // tooltips on dotted words
+    let tip=null;const hide=()=>{if(tip){tip.remove();tip=null}};
+    function show(t){hide();let title,body;
+      if(t.matches("mark.term")){const x=t.getAttribute("data-t")||t.title||"";t.setAttribute("data-t",x);t.removeAttribute("title");const m=/^Industry term: (.*?)\. (.*)$/.exec(x);title=m?m[1]:t.textContent;body=m?m[2]:x}
+      else{const hit=Tip.find(t.textContent);title=t.textContent;body=hit?hit[1]:"Not in the dictionary yet. Ask the AI tutor what this means."}
+      tip=d.createElement("div");tip.className="zh-tip";tip.innerHTML=`<b>${esc(title)}</b>${esc(body)}`;d.body.appendChild(tip);
+      const r=t.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight,W_=d.documentElement.clientWidth;
+      tip.style.left=Math.max(4,Math.min(W_-tw-4,r.left+r.width/2-tw/2))+"px";tip.style.top=(r.top-th-8>0?r.top-th-8:r.bottom+8)+"px"}
+    const tsel=".cx,mark.term";
+    d.addEventListener("mouseover",e=>{const t=e.target.closest&&e.target.closest(tsel);if(t)show(t)});
+    d.addEventListener("mouseout",e=>{if(e.target.closest&&e.target.closest(tsel))hide()});
+    d.addEventListener("click",e=>{
+      const t=e.target.closest(tsel);if(t){show(t);setTimeout(hide,4000)}else hide();
+      const a=e.target.closest("a[href]");
+      if(a){const h=a.getAttribute("href");
+        if(a.dataset.jump){e.preventDefault();const x=d.getElementById(a.dataset.jump);if(x)scrollTo({top:frame.getBoundingClientRect().top+scrollY+x.getBoundingClientRect().top-90,behavior:"smooth"});return}
+        if(h.startsWith("#/")){e.preventDefault();location.hash=h;return}
+        if(/^https?:/.test(h)){a.target="_blank";a.rel="noopener"}
+      }
+      const cp=e.target.closest(".copy");
+      if(cp){const code=cp.parentElement.querySelector("code"),text=code?code.innerText:"";
+        const ok=()=>{cp.textContent="Copied";setTimeout(()=>cp.textContent="Copy",1400)};
+        try{navigator.clipboard.writeText(text).then(ok,()=>{})}catch(err){}return}
+      const op=e.target.closest(".opt");
+      if(op&&!op.disabled){const q=op.closest(".q");
+        q.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(o.dataset.correct==="true")o.classList.add("right")});
+        if(op.dataset.correct!=="true")op.classList.add("wrong");
+        q.dataset.answered=op.dataset.correct;const ex=q.querySelector(".q-explain");if(ex)ex.hidden=false;
+        const qz=q.closest(".quiz");if(qz){const all=qz.querySelectorAll(".q").length,ans=qz.querySelectorAll(".q[data-answered]").length,right=qz.querySelectorAll('.q[data-answered="true"]').length,sc=qz.querySelector(".quiz-score");
+          if(sc)sc.textContent=`${right} of ${ans} correct${ans===all?(right===all?" · perfect! 🎉":" · read the explanations"):""}`;
+          if(ans===all&&right===all)FX.confetti(frame)}
+        fit()}
+    });
+    d.addEventListener("toggle",fit,true);
+    addEventListener("scroll",hide,{passive:true});
+  }
+  function fill(html,id){
+    const d=doc(),w=win(),art=d.getElementById("art");
+    syncTheme();art.innerHTML=html;art.dataset.lesson=id;
+    // pictures: from the packed image files
+    art.querySelectorAll('img[src^="images/"]').forEach(img=>{const p=img.getAttribute("src").slice(7);img.removeAttribute("src");ZImg.url(p).then(u=>img.src=u).catch(()=>img.src="../images/"+p)});
+    // maths
+    if(art.querySelector(".katex")&&!d.getElementById("katexCss")){const l=d.createElement("link");l.id="katexCss";l.rel="stylesheet";l.href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css";d.head.appendChild(l)}
+    // code colours (same as the course)
+    const hl=()=>{if(!w.hljs)return;art.querySelectorAll("pre>code").forEach(el=>{const m=/(?:^|\s)language-(\S+)/.exec(el.className||"");if(!m||!w.hljs.getLanguage(m[1])||el.children.length)return;try{el.innerHTML=w.hljs.highlight(el.textContent.replace(/\n$/,""),{language:m[1],ignoreIllegals:true}).value;el.classList.add("hljs")}catch(e){}});fit()};
+    if(w.hljs)hl();else{let n=0;const t=setInterval(()=>{if(w.hljs||++n>40){clearInterval(t);hl()}},150)}
+    // interactive figures
+    if(art.querySelector(".lesson-figure[data-figure]")){
+      const run=()=>{try{w.mountLessonFigures&&w.mountLessonFigures(art)}catch(e){}fit()};
+      if(w.mountLessonFigures)run();else if(!d.getElementById("figsJs")){const sc=d.createElement("script");sc.id="figsJs";sc.src="figs.js";sc.onload=run;d.body.appendChild(sc)}else d.getElementById("figsJs").addEventListener("load",run)}
+    art.querySelectorAll(".cx").forEach(x=>x.setAttribute("tabindex","0"));
+    fit();setTimeout(fit,300);setTimeout(fit,1200);
   }
   function side(m){
     const ph=m.ph;
@@ -2364,29 +2470,50 @@ const Reader=(()=>{
     const dn=$("rdDone");if(dn)dn.onclick=()=>{S["L_"+m.id]=1;save();refresh();FX.confetti(dn);const go=pathNext||next;setTimeout(()=>{if(go)location.hash="#/lesson/"+go;else open(m.id)},450)};
     const un=$("rdUndo");if(un)un.onclick=()=>{delete S["L_"+m.id];save();refresh();open(m.id)};
   }
+  function msg(t){$("rdMsg").hidden=!t;$("rdMsg").innerHTML=t||"";if(frame)frame.style.display=t?"none":""}
   function open(id){
     const m=LM(id);$("learnHub").hidden=true;$("reader").hidden=false;
-    if(!m){$("rdHead").innerHTML="<h1>Lesson not found</h1>";$("rdBody").innerHTML=`<p><a href="#/learn">Back to lessons</a></p>`;$("rdFoot").innerHTML="";return}
+    if(!m){$("rdHead").innerHTML="<h1>Lesson not found</h1>";msg(`<a href="#/learn">Back to lessons</a>`);$("rdFoot").innerHTML="";return}
     const same=cur===id;cur=id;document.title=m.title+" · 90 Days AI Engineer";
     head(m);side(m);foot(m);
-    if(same&&$("rdBody").dataset.id===id)return;
-    $("rdBody").dataset.id="";$("rdBody").innerHTML=`<p class="rd-load">Loading the lesson…</p>`;
-    getLesson(id).then(h=>{if(cur!==id)return;const b=$("rdBody");b.innerHTML=h.replace(/\ssrc="images\//g,' data-zimg="');b.dataset.id=id;enhance(b)})
-      .catch(()=>{if(cur===id)$("rdBody").innerHTML=`<p class="rd-load">This lesson couldn't load. Check your internet and refresh. (Teacher: make sure the <code>course</code> folder with <code>map.json</code> and the <code>part-NN.json</code> files is uploaded.)</p>`});
+    if(same&&frame&&doc()&&doc().getElementById("art").dataset.lesson===id){syncTheme();return}
+    msg("Loading the lesson…");
+    Promise.all([getLesson(id),getFrame()]).then(([h])=>{if(cur!==id)return;msg("");wire();fill(h,id)})
+      .catch(()=>{if(cur===id)msg(`This lesson couldn't load. Check your internet and refresh. (Teacher: make sure the <code>course</code> folder with <code>map.json</code>, <code>reader.html</code>, <code>styles.css</code> and the <code>part-NN.json</code> files is uploaded.)`)});
   }
   function close(){if(!cur)return;cur=null;$("reader").hidden=true;$("learnHub").hidden=false;document.title=baseTitle;Tip.hide()}
-  // interactions inside lessons
-  $("rdBody").addEventListener("click",e=>{
-    const cp=e.target.closest(".copy");if(cp){const pre=cp.parentElement.querySelector("pre");if(pre)copyText(pre.innerText,cp);return}
-    const j=e.target.closest("a[data-jump]");if(j){e.preventDefault();const t=document.getElementById(j.dataset.jump);if(t){t.scrollIntoView({behavior:"smooth",block:"center"});t.animate&&t.animate([{background:"rgba(255,200,0,.5)"},{background:"transparent"}],{duration:1600})}return}
-    const op=e.target.closest(".opt");if(op){const q=op.closest(".q");if(!q||q.dataset.ans)return;q.dataset.ans=1;const ok=op.dataset.correct==="true";
-      op.classList.add(ok?"right":"wrong");q.querySelectorAll('.opt[data-correct="true"]').forEach(x=>x.classList.add("right"));const ex=q.querySelector(".q-explain");if(ex)ex.hidden=false;
-      if(ok)q.dataset.ok=1;const qz=q.closest(".quiz")||q.parentElement,sc=qz&&qz.querySelector(".quiz-score");
-      if(sc){const all=qz.querySelectorAll(".q").length,ans=qz.querySelectorAll(".q[data-ans]").length,good=qz.querySelectorAll(".q[data-ok]").length;sc.textContent=`${good}/${all} correct${ans===all?(good===all?" · perfect! 🎉":" · review the explanations"):""}`;if(ans===all&&good===all)FX.confetti(sc)}}
-  });
-  return {open,close,get current(){return cur&&LM(cur)}};
+  return {open,close,syncTheme,get current(){return cur&&LM(cur)}};
 })();
 function askTutor(text){$("fab").click();setTimeout(()=>{const i=$("chatIn");if(i){i.value=text;i.focus()}},60)}
+
+/* ---------------- video player (videos play inside the site) ---------------- */
+const Player=(()=>{
+  let k=null,last=null;
+  const urlKey={};W.forEach((w,i)=>w.v.forEach((v,j)=>urlKey[v[1]]=`v${i}-${j}`));Object.entries(CX).forEach(([i,a])=>a.forEach((v,j)=>urlKey[v[1]]=`c${i}-${j}`));
+  const titleOf=u=>{for(const w of W)for(const v of w.v)if(v[1]===u)return v[0];for(const a of Object.values(CX))for(const v of a)if(v[1]===u)return v[0];return "Video"};
+  function open(u,title,key){
+    const id=ytId(u),pl=ytList(u);if(!id&&!pl){window.open(u,"_blank","noopener");return}
+    last=document.activeElement;k=key||urlKey[u]||null;
+    const src=id?`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0${pl?"&list="+pl:""}`:`https://www.youtube-nocookie.com/embed/videoseries?list=${pl}&autoplay=1&rel=0`;
+    $("vpFrame").innerHTML=`<iframe src="${src}" title="${esc(title||titleOf(u))}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+    $("vpTitle").textContent=title||titleOf(u);$("vpYt").href=u;
+    upd();$("vp").hidden=false;$("vpClose").focus();
+  }
+  function upd(){const b=$("vpDone");b.hidden=!k;if(k){b.textContent=S[k]?"✓ Watched":"✓ Mark as watched";b.classList.toggle("ghost",!!S[k])}}
+  function close(){$("vp").hidden=true;$("vpFrame").innerHTML="";if(last&&last.focus)last.focus()}
+  $("vpClose").onclick=close;$("vp").addEventListener("click",e=>{if(e.target.id==="vp")close()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("vp").hidden)close()});
+  $("vpDone").onclick=()=>{if(!k)return;if(S[k])delete S[k];else S[k]=1;save();
+    document.querySelectorAll(`input[data-k="${k}"]`).forEach(i=>{i.checked=!!S[k];const v=i.closest(".vid");if(v)v.classList.toggle("watched",!!S[k])});
+    refresh();upd();if(S[k])FX.confetti($("vpDone"))};
+  document.addEventListener("click",e=>{
+    if(e.target.closest("[data-noplay]"))return;
+    const b=e.target.closest("[data-play]");if(b){e.preventDefault();open(b.dataset.play,b.dataset.vt,b.dataset.vk);return}
+    const a=e.target.closest('a[href*="youtube.com/"],a[href*="youtu.be/"]');
+    if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!a.closest("#chat")){e.preventDefault();open(a.href,a.textContent.trim())}
+  });
+  return {open};
+})();
 
 /* ---------------- pages (hash router) ---------------- */
 const Router=(()=>{
