@@ -714,7 +714,7 @@ a.btn{text-decoration:none}
     <div class="gate-copy">
       <a class="badge" href="#" onclick="return false"><b>NEW</b>1,544 free lessons now built into the plan</a>
       <h1 id="gateTitle">90 days to become an <span class="shiny">AI engineer.</span></h1>
-      <p class="lede">Create your free account to get your batch calendar, 12 weekly projects, the lesson library and an AI tutor that knows which week you're on. Your progress follows you to any device.</p>
+      <p class="lede">Just type your name to start. You get your batch calendar, 12 weekly projects, 1,544 lessons and an AI tutor that knows which week you're on.</p>
       <div class="gate-feats">
         <div><b data-count="12">12</b><span>projects you ship</span></div>
         <div><b data-count="92">92</b><span>day tracker</span></div>
@@ -724,28 +724,21 @@ a.btn{text-decoration:none}
       <p class="fine">Developed and updated by Mahendra Singh</p>
     </div>
     <div class="gate-card">
-      <div class="tabs" role="tablist" aria-label="Account">
-        <button type="button" role="tab" id="tabUp" aria-selected="true" aria-controls="fUp">Create account</button>
-        <button type="button" role="tab" id="tabIn" aria-selected="false" aria-controls="fIn">Sign in</button>
-      </div>
       <form class="af" id="fUp" novalidate>
-        <label>Full name<input id="uName" type="text" maxlength="60" autocomplete="name" required placeholder="e.g. Priya Sharma"></label>
-        <label>Email<input id="uEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label>
-        <label>Password <span class="pw"><input id="uPass" type="password" minlength="8" autocomplete="new-password" required placeholder="At least 8 characters"><button type="button" data-show="uPass">Show</button></span></label>
-        <div class="two2">
-          <label>Country<input id="uCountry" list="countryList" autocomplete="country-name" required placeholder="India"></label>
-          <label>State / region<input id="uState" list="stateList" autocomplete="address-level1" required placeholder="Maharashtra"></label>
-        </div>
-        <label>City (optional)<input id="uCity" type="text" maxlength="60" autocomplete="address-level2" placeholder="Pune"></label>
+        <h2 style="font-size:1.45rem">Welcome! What's your name?</h2>
+        <label>Your name<input id="uName" type="text" maxlength="60" autocomplete="name" required placeholder="e.g. Priya Sharma"></label>
         <p class="geo" id="geoLine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Finding where you're joining from…</span></p>
-        <button class="btn" type="submit" id="upBtn">Create my account</button>
-        <p class="fine">Your name, email and location are shown to the course teacher so they know who is in each batch. Your password is stored encrypted and nobody, including the teacher, can see it.</p>
+        <button class="btn" type="submit" id="upBtn">Start learning →</button>
+        <p class="fine">No email or password needed. Your progress is saved on this phone or laptop, so come back on the same device (or move it later with your progress code).</p>
+        <button class="linkbtn" type="button" id="teacherBtn" hidden>Teacher? Sign in here</button>
       </form>
       <form class="af" id="fIn" hidden novalidate>
+        <p style="font-size:.92rem"><b>Teacher sign-in</b> (for the admin dashboard)</p>
         <label>Email<input id="iEmail" type="email" autocomplete="email" required></label>
         <label>Password <span class="pw"><input id="iPass" type="password" autocomplete="current-password" required><button type="button" data-show="iPass">Show</button></span></label>
         <button class="btn" type="submit" id="inBtn">Sign in</button>
         <button class="linkbtn" type="button" id="forgotBtn">Forgot password?</button>
+        <button class="linkbtn" type="button" data-back-up>← I'm a student</button>
       </form>
       <form class="af" id="fReset" hidden novalidate>
         <p style="font-size:.92rem">Enter your email and we'll send you a link to set a new password.</p>
@@ -1764,6 +1757,21 @@ const Auth=(()=>{
     return user;
   }
 
+  // Students join with just their name. Same name on the same device = same account.
+  async function joinByName(name,det,tz){
+    const meta={name,city:det.city||"",state:det.region||"",country:det.country||"",det_city:det.city||"",det_region:det.region||"",det_country:det.country||"",timezone:tz};
+    if(cloud){
+      const {data,error}=await sb.auth.signInAnonymously({options:{data:meta}});
+      if(error)throw new Error(/anonymous/i.test(error.message)?"Sign-in is switched off on the server. Teacher: in Supabase turn on Authentication → Anonymous sign-ins.":error.message);
+      await loadProfile(data.user);
+      if(!user.name){await sb.from("profiles").update(meta).eq("id",user.id);Object.assign(user,meta)}
+      return user;
+    }
+    const all=localUsers(),k="name:"+lower(name),now=new Date().toISOString();
+    if(!all[k])all[k]={id:"local-"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),k,email:"",...meta,created_at:now,progress:{}};
+    all[k].last_seen=now;putLocalUsers(all);localStorage.setItem(LSESS,k);user=pub(all[k]);return user;
+  }
+
   async function signUp(f){
     const meta={name:f.name,city:f.city,state:f.state,country:f.country,det_city:f.det.city||"",det_region:f.det.region||"",det_country:f.det.country||"",timezone:f.tz};
     if(cloud){
@@ -1817,7 +1825,7 @@ const Auth=(()=>{
     const st=stats(),body={progress:S,batch:S.batch||null,...st,last_seen:new Date().toISOString()};
     const sig=JSON.stringify([S,st]);if(sig===lastPush)return;lastPush=sig;
     if(cloud){const {error}=await sb.from("profiles").update(body).eq("id",user.id);if(error)lastPush=""}
-    else{const all=localUsers(),u=all[lower(user.email)];if(u){Object.assign(u,body);putLocalUsers(all)}}
+    else{const all=localUsers(),u=all[user.k||lower(user.email)];if(u){Object.assign(u,body);putLocalUsers(all)}}
   }
   function queueSync(now){clearTimeout(syncT);syncT=setTimeout(push,now?0:1200)}
   addEventListener("pagehide",()=>{if(user)push()});
@@ -1832,7 +1840,7 @@ const Auth=(()=>{
   }
 
   const isAdmin=()=>!!user&&AUTH_SETTINGS.ADMIN_EMAILS.map(lower).includes(lower(user.email));
-  return {cloud,recovering,init,signUp,signIn,signOut,resetPw,newPw,queueSync,listUsers,isAdmin,get user(){return user}};
+  return {cloud,recovering,init,joinByName,signUp,signIn,signOut,resetPw,newPw,queueSync,listUsers,isAdmin,get user(){return user}};
 })();
 
 /* ---------------- Location detection (from the internet connection) ---------------- */
@@ -1849,28 +1857,20 @@ const Gate=(()=>{
   let det={};
   const msg=(t,kind)=>{const m=$("gateMsg");m.hidden=!t;m.textContent=t||"";m.className="gate-msg "+(kind||"bad")};
   function show(which){
-    Object.entries(forms).forEach(([k,f])=>f.hidden=k!==which);
-    $("tabUp").setAttribute("aria-selected",which==="up");$("tabIn").setAttribute("aria-selected",which!=="up");
-    document.querySelector(".tabs").hidden=which==="newpw";msg("");
+    Object.entries(forms).forEach(([k,f])=>f.hidden=k!==which);msg("");
     const first=forms[which].querySelector("input");if(first&&matchMedia("(min-width:900px)").matches)first.focus();
   }
-  $("tabUp").onclick=()=>show("up");$("tabIn").onclick=()=>show("in");
+  $("teacherBtn").hidden=!Auth.cloud;
+  $("teacherBtn").onclick=()=>show("in");
+  document.querySelectorAll("[data-back-up]").forEach(b=>b.onclick=()=>show("up"));
   $("forgotBtn").onclick=()=>{$("rEmail").value=$("iEmail").value;show("reset")};
   document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>show("in"));
   document.querySelectorAll("[data-show]").forEach(b=>b.onclick=()=>{const i=$(b.dataset.show);const v=i.type==="password";i.type=v?"text":"password";b.textContent=v?"Hide":"Show"});
-  $("countryList").innerHTML=COUNTRIES.map(c=>`<option value="${esc(c)}">`).join("");
-  const fillStates=()=>{$("stateList").innerHTML=(STATES[$("uCountry").value.trim()]||[]).map(s=>`<option value="${esc(s)}">`).join("")};
-  $("uCountry").addEventListener("input",fillStates);
 
   detectGeo().then(g=>{
     const line=$("geoLine").querySelector("span");
-    if(!g){line.textContent="Couldn't detect your location. Please fill in your country and state.";return}
-    det=g;
-    if(!$("uCountry").value)$("uCountry").value=g.country;
-    if(!$("uState").value)$("uState").value=g.region;
-    if(!$("uCity").value)$("uCity").value=g.city;
-    fillStates();
-    line.textContent=`Joining from ${[g.city,g.region,g.country].filter(Boolean).join(", ")} (detected from your connection; change it above if it's wrong)`;
+    if(!g){line.textContent="Joining from: couldn't detect your location (that's fine).";return}
+    det=g;line.textContent=`Joining from ${[g.city,g.region,g.country].filter(Boolean).join(", ")}`;
   });
 
   const busy=(f,on)=>{const b=f.querySelector("button[type=submit]");b.disabled=on;if(on){b.dataset.t=b.textContent;b.textContent="Please wait…"}else if(b.dataset.t)b.textContent=b.dataset.t};
@@ -1878,17 +1878,10 @@ const Gate=(()=>{
 
   forms.up.onsubmit=async e=>{
     e.preventDefault();
-    const f={name:$("uName").value.trim(),email:$("uEmail").value.trim(),password:$("uPass").value,country:$("uCountry").value.trim(),state:$("uState").value.trim(),city:$("uCity").value.trim(),det,tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||"")};
-    if(f.name.length<2)return msg("Please enter your full name."),$("uName").focus();
-    if(!okEmail(f.email))return msg("Please enter a valid email address."),$("uEmail").focus();
-    if(f.password.length<8)return msg("Your password needs at least 8 characters."),$("uPass").focus();
-    if(!f.country)return msg("Please enter your country."),$("uCountry").focus();
-    if(!f.state)return msg("Please enter your state or region."),$("uState").focus();
+    const name=$("uName").value.trim().replace(/\s+/g," ");
+    if(name.length<2)return msg("Please type your name."),$("uName").focus();
     busy(forms.up,true);
-    try{const r=await Auth.signUp(f);
-      if(r.confirm){show("in");$("iEmail").value=f.email;msg(`Almost done! We sent a confirmation link to ${f.email}. Open it, then sign in here.`,"ok")}
-      else enter();
-    }catch(err){msg(err.message)}finally{busy(forms.up,false)}
+    try{await Auth.joinByName(name,det,(Intl.DateTimeFormat().resolvedOptions().timeZone||""));enter()}catch(err){msg(err.message)}finally{busy(forms.up,false)}
   };
   forms.in.onsubmit=async e=>{
     e.preventDefault();
@@ -1905,7 +1898,7 @@ const Gate=(()=>{
     e.preventDefault();if($("nPass").value.length<8)return msg("Your password needs at least 8 characters.");
     busy(forms.newpw,true);try{await Auth.newPw($("nPass").value);enter()}catch(err){msg(err.message)}finally{busy(forms.newpw,false)}
   };
-  $("gateMode").textContent=Auth.cloud?"Secure sign-in · your progress syncs across your devices":"Accounts on this site are currently saved in this browser only.";
+  $("gateMode").textContent="";
   return {show};
 })();
 
@@ -1931,8 +1924,8 @@ function enter(){
   adoptProgress(u);
   document.body.classList.remove("gated");$("gate").hidden=true;
   $("me").hidden=false;$("meAv").textContent=initials(u.name);$("meName").textContent=(u.name||"").split(" ")[0];
-  $("mwName").textContent=u.name||"";$("mwEmail").textContent=u.email||"";
-  $("mwLoc").textContent="📍 "+[u.city,u.state,u.country].filter(Boolean).join(", ");
+  $("mwName").textContent=u.name||"";$("mwEmail").textContent=u.email||"";$("mwEmail").hidden=!u.email;
+  const loc=[u.city,u.state,u.country].filter(Boolean).join(", ");$("mwLoc").textContent=loc?"📍 "+loc:"";
   $("adminBtn").hidden=!Auth.isAdmin();
   if(Auth.cloud){$("syncEyebrow").textContent="Synced to your account";$("syncText").textContent="You're signed in, so your batch, ticks and tracker follow you to any device automatically. The progress code below is a backup."}
   boot();Auth.queueSync(true);
@@ -2204,7 +2197,7 @@ const Home=(()=>{
     $("hello").textContent=first?`Hi ${first} 👋`:"Welcome 👋";
     const nx=nextLesson(),nm=nx&&LM(nx),anyDone=Object.keys(S).some(k=>k.startsWith("L_"));
     const st=[
-      {done:true,h:"Create your account",p:`You're signed in as ${esc(u.email||"")}.`},
+      {done:true,h:"Enter your name",p:`You're in as <b>${esc(u.name||"")}</b>.`},
       {done:!!S.level,h:"Tell us where you're starting",p:S.level?`You chose <b>${LEVELS[S.level][1]}</b>. You can change this anytime.`:"This decides which lessons you see first. Pick the one that sounds most like you.",
         extra:`<div class="levels">${Object.entries(LEVELS).map(([k,v])=>`<button type="button" class="lvl" data-level="${k}" aria-pressed="${S.level===k}"><i aria-hidden="true">${v[0]}</i><b>${v[1]}</b><span>${v[2]}</span></button>`).join("")}</div>`},
       {done:locked(),h:"Join your batch",p:locked()?`You're in <b>${esc((batchById(S.batch)||{}).name||"your batch")}</b>. Day 1 is ${esc(fmtLong(start()))}.`:"Your batch sets your calendar: which week you're in and when each project is due. Pick it in the box at the top of this page.",
