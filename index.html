@@ -33,7 +33,7 @@
 
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body);padding-inline:16px}
-.wrap{max-width:1280px;margin:0 auto;padding-block:28px 96px;display:grid;gap:56px}
+.wrap{max-width:1760px;margin:0 auto;padding-block:28px 96px;padding-inline:clamp(0px,2vw,32px);display:grid;gap:56px}
 h1,h2,h3,h4{font-family:var(--display);line-height:1.12;margin:0;text-wrap:balance}
 h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:800;letter-spacing:-.02em}
 h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:700}
@@ -250,7 +250,7 @@ td .url{font:.78rem var(--mono);color:var(--muted);word-break:break-all}
 
 /* Certiva strip */
 .promo{display:block;margin-inline:-16px;padding:8px 16px;background:var(--fg);color:var(--bg);text-decoration:none;font-size:.88rem}
-.promo-in{max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.promo-in{max-width:1760px;padding-inline:clamp(0px,2vw,32px);margin:0 auto;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
 .promo b{font:800 .95rem var(--display);color:var(--oct)}
 .promo-txt{opacity:.9}
 .promo-cta{font-weight:600;margin-left:auto;white-space:nowrap}
@@ -259,7 +259,7 @@ td .url{font:.78rem var(--mono);color:var(--muted);word-break:break-all}
 
 /* top nav */
 .topnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);margin-inline:-16px;padding:10px 16px}
-.topnav-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.topnav-in{max-width:1760px;padding-inline:clamp(0px,2vw,32px);margin:0 auto;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .brand{font:800 1.05rem var(--display);color:var(--fg);text-decoration:none;display:flex;gap:8px;align-items:center}
 .brand i{width:10px;height:10px;border-radius:2px;background:var(--oct);display:inline-block;box-shadow:12px 0 0 var(--nov),24px 0 0 var(--dec);margin-right:24px}
 .byline{font:500 .78rem var(--mono);color:var(--muted);border-left:1px solid var(--line);padding-left:12px}
@@ -531,6 +531,9 @@ body.gated .wrap,body.gated .topnav,body.gated .promo,body.gated .fab,body.gated
 @media (max-width:560px){.gal{columns:2 150px}.lbx{grid-template-columns:36px minmax(0,1fr) 36px}}
 
 /* =====================  v4 · pages, start-here, lesson reader  ===================== */
+/* use big screens fully, with larger text (like the course site) */
+@media (min-width:1500px){body{font-size:17px}.lede{font-size:1.2rem}}
+@media (min-width:1800px){body{font-size:18px}}
 .view{display:none}
 .view.on{display:grid;gap:clamp(40px,6vw,72px)}
 .view>section,.view>header,.view>div{min-width:0}
@@ -617,6 +620,38 @@ a.btn{text-decoration:none}
 .pweek[open] summary{margin-bottom:6px}
 .pweek .wkn{font:600 .7rem var(--mono);color:var(--c);border:1px solid var(--c);border-radius:6px;padding:1px 6px;margin-right:4px}
 .pathlist{display:grid;gap:12px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.lc{position:relative;display:grid;grid-template-rows:auto 1fr auto;gap:10px;padding:10px 10px 12px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--fg);text-decoration:none;box-shadow:var(--shadow);transition:transform .2s,border-color .2s,box-shadow .2s;min-width:0}
+.lc:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 14px 34px rgba(0,0,0,.12)}
+.lc:focus-visible{outline:2px solid var(--oct);outline-offset:2px}
+.lc.next{border:2px solid var(--accent);background:var(--accent-soft)}
+.lc-thumb{display:grid;place-items:center;height:118px;border-radius:10px;background:#fff;overflow:hidden;padding:6px;border:1px solid var(--line)}
+.lc-thumb svg{width:100%;height:100%;display:block}
+.lc-thumb img{max-width:100%;max-height:100%;object-fit:contain}
+.lc-thumb.plain svg rect,.lc-thumb.plain svg circle,.lc-thumb.plain svg polygon,.lc-thumb.plain svg ellipse{fill:#f7e9df;stroke:#d9a98a}
+.lc-thumb.plain svg path,.lc-thumb.plain svg line,.lc-thumb.plain svg polyline{fill:none;stroke:#b8794f}
+.lc-thumb.plain svg text{fill:#555}
+.lc-thumb.empty,.lc-thumb:empty{background:linear-gradient(135deg,var(--accent-soft),var(--sunken))}
+.lc-row{display:grid;grid-template-columns:22px auto minmax(0,1fr);gap:8px;align-items:start;padding:0 4px}
+.lc-tick{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:.7rem;color:#fff;margin-top:2px}
+.lc.next .lc-tick{border-color:var(--accent)}
+.lc.done .lc-tick{background:var(--done);border-color:var(--done)}
+.lc-num{font:500 .85rem var(--mono);color:var(--muted);margin-top:3px;white-space:nowrap}
+.lc b{font:700 1.02rem/1.3 var(--display)}
+.lc.done b{color:var(--muted)}
+.lc-next,.lc-done{padding:0 4px 0 34px;font-size:.82rem;color:var(--accent);font-weight:600}
+.lc-done{color:var(--done)}
+.lc-min{padding:0 4px;font-size:.82rem;color:var(--muted);align-self:end}
+@media (max-width:560px){
+  .lgrid{grid-template-columns:minmax(0,1fr);gap:10px}
+  .lc{grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:12px;row-gap:4px;padding:8px}
+  .lc-thumb{grid-row:1/4;height:84px}
+  .lc-row{grid-template-columns:20px minmax(0,1fr);padding:0}
+  .lc-num{grid-column:2;grid-row:1;font-size:.75rem;margin:0}
+  .lc-row b{grid-column:1/3;font-size:.98rem}
+  .lc-next,.lc-done{padding:0}
+  .lc-min{padding:0}
+}
 .more-v{border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
 .more-v>summary{cursor:pointer;font:600 .88rem var(--body);color:var(--accent)}
 .more-v[open]>summary{margin-bottom:8px}
@@ -643,22 +678,22 @@ a.btn{text-decoration:none}
 /* lesson reader */
 .rd-crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:.8rem var(--mono);color:var(--muted)}
 .rd-crumbs a{color:var(--muted)} .rd-crumbs a:hover{color:var(--accent)}
-.rd-grid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:32px;align-items:start;margin-top:14px}
+.rd-grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:36px;align-items:start;margin-top:14px}
 .rd-side{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto;display:grid;gap:2px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .rd-side .ph{font:700 .9rem var(--display);padding:4px 8px 8px}
-.rd-side a{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;padding:6px 8px;border-radius:8px;font-size:.85rem;color:var(--fg);text-decoration:none;line-height:1.3}
+.rd-side a{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;padding:7px 8px;border-radius:8px;font-size:.95rem;color:var(--fg);text-decoration:none;line-height:1.3}
 .rd-side a:hover{background:var(--sunken)}
 .rd-side a[aria-current="page"]{background:var(--accent-soft);font-weight:600}
 .rd-side a i{font-style:normal;color:var(--done)}
-.rd-side a.cs{color:var(--muted);font-size:.8rem}
-.lesson{min-width:0;max-width:820px}
+.rd-side a.cs{color:var(--muted);font-size:.9rem}
+.lesson{min-width:0}
 .rd-head{display:grid;gap:10px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:8px}
-.rd-head h1{font-size:clamp(1.7rem,3.6vw,2.5rem)}
+.rd-head h1{font-size:clamp(1.9rem,3.6vw,2.9rem)}
 .rd-chips{display:flex;flex-wrap:wrap;gap:6px}
 .rd-chips span{font:600 .72rem var(--mono);padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
 .rd-chips span.wk{color:#fff;background:var(--accent);border-color:var(--accent)}
 .rd-chips span.ok{color:#fff;background:var(--done);border-color:var(--done)}
-.rd-help{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.85rem;color:var(--muted)}
+.rd-help{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:1rem;color:var(--muted)}
 .rd-help button{all:unset;cursor:pointer;color:var(--accent);font-weight:600}
 .rd-foot{display:grid;gap:14px;margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}
 .rd-done{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -669,7 +704,7 @@ a.btn{text-decoration:none}
 .rd-pn a.nx{text-align:right;grid-column:2}
 .rd-load{padding:40px 0;color:var(--muted)}
 #rdFrame{display:block;width:100%;border:0;min-height:200px;background:transparent;margin-top:8px}
-.lesson{max-width:900px}
+.lesson{max-width:none}
 @media (max-width:980px){.rd-grid{grid-template-columns:minmax(0,1fr)}.rd-side{display:none}}
 
 /* lesson content (classes from the course) */
@@ -2144,7 +2179,7 @@ const Lib=(()=>{
     L.forEach((p,pi)=>{if(part!=="all"&&+part!==pi)return;p[1].forEach(ph=>{
       const mins=ph[4].reduce((a,l)=>a+(+l[3]||0),0),cv=cover(ph[1]),isOpen=open===ph[0];
       cards.push(`<button type="button" class="phase" data-ph="${ph[0]}" aria-expanded="${isOpen}">${cv?`<span class="cover" data-zbg="${cv}"></span>`:""}<span class="ph">Phase ${esc(ph[1])} · ${esc(p[0])}</span><b>${esc(ph[2])}</b><p>${esc(ph[3])}</p><span class="ct">${ph[4].length} lessons · ~${Math.round(mins/60)} h</span></button>`);
-      if(isOpen)cards.push(`<div class="phase-open"><div class="zh-head"><h3>Phase ${esc(ph[1])} · ${esc(ph[2])}</h3><a href="#/lesson/${ph[4][0][0]}">Start this phase →</a></div><div class="llist">${ph[4].map(row).join("")}</div></div>`);
+      if(isOpen)cards.push(`<div class="phase-open"><div class="zh-head"><h3>Phase ${esc(ph[1])} · ${esc(ph[2])}</h3><a href="#/lesson/${ph[4][0][0]}">Start this phase →</a></div>${lgrid(ph[4].map(l=>l[0]),ph[4].map(l=>l[0]).find(x=>!isDone(x)),(id,j)=>ph[4][j][1]==="Cheat sheet"?"Cheat sheet":ph[4][j][1])}</div>`);
     })});
     g.innerHTML=cards.join("");
     g.querySelectorAll(".phase").forEach(b=>b.onclick=()=>{open=open===b.dataset.ph?null:b.dataset.ph;render();if(open){const o=g.querySelector(".phase-open");o&&o.scrollIntoView({block:"nearest",behavior:"smooth"})}});
@@ -2255,6 +2290,38 @@ function lcard(id,label,isNext){
   const m=LM(id)||{title:id,min:0,num:""},d=isDone(id);
   return `<a class="lcard${d?" done":""}${isNext?" next":""}" href="#/lesson/${id}"><span class="tick" aria-hidden="true">${d?"✓":""}</span><span><b>${label?label+". ":""}${esc(m.title)}</b><small>${m.min?m.min+" min":""}${d?" · done":isNext?" · up next":""}</small></span><span class="go">${d?"Read again":"Start →"}</span></a>`;
 }
+// Lesson cards (like the course site): a preview of the lesson's first diagram, number, title, time.
+function lcard2(id,isNext,label){
+  const m=LM(id)||{title:id,min:0,num:""},d=isDone(id);
+  return `<a class="lc${d?" done":""}${isNext?" next":""}" href="#/lesson/${id}"><span class="lc-thumb" data-thumb="${id}"></span><span class="lc-row"><span class="lc-tick" aria-hidden="true">${d?"✓":""}</span><span class="lc-num">${esc(label||m.num||"")}</span><b>${esc(m.title)}</b></span>${isNext?`<small class="lc-next">Up next</small>`:d?`<small class="lc-done">Done</small>`:""}<span class="lc-min">${m.min?m.min+" min":""}</span></a>`;
+}
+const lgrid=(ids,nx,labels)=>`<div class="lgrid">${ids.map((id,j)=>lcard2(id,id===nx,labels?labels(id,j):"")).join("")}</div>`;
+const Thumbs=(()=>{
+  const cache={};
+  function extract(html){
+    // best preview: a diagram that carries its own colours (mermaid), then a picture, then any drawing
+    const re=/<svg\b[\s\S]*?<\/svg>/g;let m,plain=null;
+    while((m=re.exec(html))){if(m[0].length<1500)continue;if(/<style/.test(m[0]))return {svg:m[0]};plain=plain||m[0]}
+    const i=/<img\b[^>]*src="images\/([^"]+)"/.exec(html);if(i)return {img:i[1]};
+    return plain?{svg:plain,plain:1}:{none:1};
+  }
+  function put(el,t){
+    el.dataset.done=1;
+    if(t.svg){el.innerHTML=t.svg;if(t.plain)el.classList.add("plain");const s=el.querySelector("svg");if(!s)return;
+      if(!s.getAttribute("viewBox")){const w=parseFloat(s.getAttribute("width")),h=parseFloat(s.getAttribute("height"));if(w&&h)s.setAttribute("viewBox",`0 0 ${w} ${h}`)}
+      s.removeAttribute("width");s.removeAttribute("height");s.style.maxWidth="";s.setAttribute("preserveAspectRatio","xMidYMid meet");s.setAttribute("aria-hidden","true")}
+    else if(t.img){const im=document.createElement("img");im.alt="";el.appendChild(im);ZImg.url(t.img).then(u=>im.src=u).catch(()=>{})}
+    else el.classList.add("empty");
+  }
+  function load(el){const id=el.dataset.thumb;
+    if(cache[id]){put(el,cache[id]);return}
+    Reader.getLesson(id).then(h=>{cache[id]=extract(h);put(el,cache[id])}).catch(()=>el.classList.add("empty"))}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);load(e.target)}}),{rootMargin:"200px"});
+  function fill(root){(root||document).querySelectorAll(".lc-thumb[data-thumb]:not([data-q])").forEach(el=>{el.dataset.q=1;io.observe(el)})}
+  new MutationObserver(()=>fill()).observe(document.body,{childList:true,subtree:true});
+  return {fill};
+})();
+
 function deeperFor(i){
   const counts={};ZH[i].l.forEach(x=>{const m=LM(x[0]);if(m)counts[m.ph[0]]=(counts[m.ph[0]]||0)+1});
   const best=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0];if(!best)return "";
@@ -2304,7 +2371,7 @@ const Foundations=(()=>{
     const el=$("foundations");if(!booted||!window.ZH_LIB)return;
     if(!S.level){el.hidden=false;el.innerHTML=`<div class="fnd"><div class="fnd-head"><h2>Before you begin</h2></div><p>Tell us if you're new to coding, so we can show the right first lessons. <a href="#/home/startHere">Choose your level →</a></p></div>`;return}
     const all=FOUND.flatMap(g=>g[2]),done=all.filter(isDone).length,nx=all.find(id=>!isDone(id));
-    const body=FOUND.map((g,gi)=>`<div class="fgroup"><h4>${esc(g[0])} <span>${esc(g[1])}</span></h4>${g[2].map((id,j)=>lcard(id,"",id===nx)).join("")}</div>`).join("");
+    const body=FOUND.map((g,gi)=>`<div class="fgroup"><h4>${esc(g[0])} <span>${esc(g[1])}</span></h4>${lgrid(g[2],nx)}</div>`).join("");
     el.hidden=false;
     if(S.level==="new")el.innerHTML=`<div class="fnd"><div class="fnd-head"><div><p class="eyebrow">Step 0 · Foundations · about 2 weeks</p><h2>Start here, before Week 1</h2></div><small class="mono">${done}/${all.length} done</small></div><p style="color:var(--muted)">Because you're new, read these 12 short lessons first. They explain what AI is, set up your computer and teach just enough Python. Then move on to Week 0 below.</p>${body}</div>`;
     else el.innerHTML=`<details class="fnd"><summary class="fnd-head" style="cursor:pointer"><div><p class="eyebrow">Optional · Foundations</p><h2 style="font-size:1.25rem">Need a refresher first? (${done}/${all.length} done)</h2></div><span class="mono">Show ▾</span></summary>${body}</details>`;
@@ -2319,11 +2386,11 @@ const Path=(()=>{
     const nx=nextLesson(),cw=curWeek(),parts=[];
     if(!S.level)parts.push(`<div class="fnd"><p><b>Tip:</b> <a href="#/home/startHere">choose your level</a> and this list adapts to you.</p></div>`);
     if(S.level==="new"){const all=FOUND.flatMap(g=>g[2]);
-      parts.push(`<details class="pweek" ${all.some(id=>!isDone(id))?"open":""}><summary><span>Foundations <span class="pc">· before Week 1</span></span><span class="pc">${all.filter(isDone).length}/${all.length}</span></summary>${all.map((id,j)=>lcard(id,j+1,id===nx)).join("")}</details>`)}
+      parts.push(`<details class="pweek" ${all.some(id=>!isDone(id))?"open":""}><summary><span>Foundations <span class="pc">· before Week 1</span></span><span class="pc">${all.filter(isDone).length}/${all.length}</span></summary>${lgrid(all,nx,(id,j)=>String(j+1))}</details>`)}
     W.forEach((w,i)=>{const z=ZH[i],ids=z.l.map(x=>x[0]),vk=[...w.v.map((_,j)=>`v${i}-${j}`),...(CX[i]||[]).map((_,j)=>`c${i}-${j}`)],d=ids.filter(isDone).length+vk.filter(k=>S[k]).length,open=ids.includes(nx)||(!nx&&i===cw);
       parts.push(`<details class="pweek ${MONTHS[w.m][2]}" ${open?"open":""}><summary><span><span class="wkn">W${i+1}</span>${esc(w.title)}</span><span class="pc">${d}/${ids.length+vk.length} done${i===cw&&locked()?" · this week":""}</span></summary>
         <p class="ptitle">📖 Read</p>
-        ${ids.map((id,j)=>lcard(id,j+1,id===nx)).join("")}
+        ${lgrid(ids,nx,(id,j)=>String(j+1))}
         <p class="ptitle">▶ Watch</p>
         <div class="vids">${w.v.map((v,j)=>vidRow(v[0],v[1],v[2],`v${i}-${j}`)).join("")}${(CX[i]||[]).map((v,j)=>vidRow(v[0],v[1],v[2],`c${i}-${j}`)).join("")}</div>
         ${(CVID.weeks[i]||[]).length?`<details class="more-v"><summary>+ ${CVID.weeks[i].length} more videos from the course (optional, go deeper)</summary><div class="vids">${CVID.weeks[i].map((v,j)=>vidRow(v[0],v[1],cvNote(v),`k${i}-${j}`)).join("")}</div></details>`:""}
@@ -2508,7 +2575,7 @@ const Reader=(()=>{
       .catch(()=>{if(cur===id)msg(`This lesson couldn't load. Check your internet and refresh. (Teacher: make sure the <code>course</code> folder with <code>map.json</code>, <code>reader.html</code>, <code>styles.css</code> and the <code>part-NN.json</code> files is uploaded.)`)});
   }
   function close(){if(!cur)return;cur=null;$("reader").hidden=true;$("learnHub").hidden=false;document.title=baseTitle;Tip.hide()}
-  return {open,close,syncTheme,get current(){return cur&&LM(cur)}};
+  return {open,close,syncTheme,getLesson,get current(){return cur&&LM(cur)}};
 })();
 function askTutor(text){$("fab").click();setTimeout(()=>{const i=$("chatIn");if(i){i.value=text;i.focus()}},60)}
 
@@ -2568,6 +2635,7 @@ const Router=(()=>{
     const view=v==="lesson"?"learn":v;
     document.querySelectorAll(".view").forEach(el=>el.classList.toggle("on",el.dataset.view===view));
     document.querySelectorAll("[data-nav]").forEach(n=>{if(n.dataset.nav===view)n.setAttribute("aria-current","page");else n.removeAttribute("aria-current")});
+    document.body.classList.toggle("reading",v==="lesson");
     if(v==="lesson")Reader.open(a);
     else if(view==="learn"){Reader.close();if(a&&a.startsWith("ph-")){Learn.tab("all");Lib.setOpen(a)}else Learn.tab(a==="dict"?"dict":a==="all"?"all":"path")}
     if(view==="plan")Foundations.render();
