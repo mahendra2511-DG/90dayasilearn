@@ -1430,7 +1430,7 @@ function renderPanel(){
 
 function weekFigs(i){
   const ids=(window.ZH_IMG_WEEK||{})[i]||[];if(!ids.length||!window.ZH_IMG)return "";
-  return `<div class="figs" aria-label="Diagrams for this week">${ids.map(n=>{const x=ZH_IMG[n];return `<button type="button" data-img="${n}" title="${esc(x[4]||"")}"><img src="images/${x[0]}" alt="${esc(x[1]||("Figure from lesson "+x[3]+" "+x[4]))}" loading="lazy"></button>`}).join("")}</div>`;
+  return `<div class="figs" aria-label="Diagrams for this week">${ids.map(n=>{const x=ZH_IMG[n];return `<button type="button" data-img="${n}" title="${esc(x[4]||"")}"><img data-zimg="${x[0]}" alt="${esc(x[1]||("Figure from lesson "+x[3]+" "+x[4]))}" loading="lazy"></button>`}).join("")}</div>`;
 }
 function zhBlock(i){
   const z=ZH[i];if(!z)return "";
@@ -1705,6 +1705,28 @@ const STATES={
   "United States":["Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut","Delaware","Florida","Georgia","Hawaii","Idaho","Illinois","Indiana","Iowa","Kansas","Kentucky","Louisiana","Maine","Maryland","Massachusetts","Michigan","Minnesota","Mississippi","Missouri","Montana","Nebraska","Nevada","New Hampshire","New Jersey","New Mexico","New York","North Carolina","North Dakota","Ohio","Oklahoma","Oregon","Pennsylvania","Rhode Island","South Carolina","South Dakota","Tennessee","Texas","Utah","Vermont","Virginia","Washington","West Virginia","Wisconsin","Wyoming","District of Columbia"],
   "United Arab Emirates":["Abu Dhabi","Dubai","Sharjah","Ajman","Umm Al Quwain","Ras Al Khaimah","Fujairah"]
 };
+
+/* ---------------- Images ----------------
+   All 398 course pictures are packed into ~9 files (imgpack/pack-NN.json, see imgpack/map.json)
+   so the whole site fits in one GitHub website upload. Elements use data-zimg="<path>" (img) or
+   data-zbg="<path>" (background); they load when they scroll into view. If a pack is missing,
+   the old images/<path> file is used instead. */
+const ZImg=(()=>{
+  let mapP=null;const packs={};
+  const J=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});
+  function url(path){
+    mapP=mapP||J("imgpack/map.json").catch(e=>{mapP=null;throw e});
+    return mapP.then(m=>{const n=m[path];if(!n)throw 0;const f="imgpack/pack-"+String(n).padStart(2,"0")+".json";
+      packs[f]=packs[f]||J(f).catch(e=>{delete packs[f];throw e});return packs[f]}).then(o=>{if(!o[path])throw 0;return o[path]});
+  }
+  function load(el){const p=el.dataset.zimg||el.dataset.zbg,img=!!el.dataset.zimg;
+    const set=u=>{if(img)el.src=u;else el.style.backgroundImage=`url("${u}")`};
+    url(p).then(set).catch(()=>set("images/"+p))}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);load(e.target)}),{rootMargin:"400px"});
+  function scan(root){root.querySelectorAll("[data-zimg]:not([data-zq]),[data-zbg]:not([data-zq])").forEach(el=>{el.setAttribute("data-zq","");io.observe(el)})}
+  new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1)scan(n.parentElement||n)}).observe(document.body,{childList:true,subtree:true});
+  return {url,scan};
+})();
 
 /* ---------------- Auth ---------------- */
 const Auth=(()=>{
@@ -2055,7 +2077,7 @@ const Ships=(()=>{
 const Lib=(()=>{
   let part="all",q="",open=null;
   const inPlan={};ZH&&Object.entries(ZH).forEach(([w,z])=>[...z.l,...z.lab].forEach(x=>inPlan[x[0]]=+w+1));
-  const cover=code=>{const im=(window.ZH_IMG||[]).find(x=>x[5]===code&&x[6]==="diagram")||(window.ZH_IMG||[]).find(x=>x[5]===code);return im?"images/"+im[0]:""};
+  const cover=code=>{const im=(window.ZH_IMG||[]).find(x=>x[5]===code&&x[6]==="diagram")||(window.ZH_IMG||[]).find(x=>x[5]===code);return im?im[0]:""};
   const row=l=>`<a class="lrow${S["L_"+l[0]]?" done":""}" href="#/lesson/${l[0]}"><span class="n">${esc(l[1])}</span><span class="t">${esc(l[2])}${inPlan[l[0]]?`<span class="inplan" title="Part of week ${inPlan[l[0]]} of your plan">W${inPlan[l[0]]}</span>`:""}</span><span class="m">${l[3]} min</span></a>`;
   function render(){
     const L=window.ZH_LIB;if(!L){$("libGrid").innerHTML=`<p class="credit-note">The course index (course-data.js) didn't load. Upload it next to index.html.</p>`;return}
@@ -2070,7 +2092,7 @@ const Lib=(()=>{
     const cards=[];
     L.forEach((p,pi)=>{if(part!=="all"&&+part!==pi)return;p[1].forEach(ph=>{
       const mins=ph[4].reduce((a,l)=>a+(+l[3]||0),0),cv=cover(ph[1]),isOpen=open===ph[0];
-      cards.push(`<button type="button" class="phase" data-ph="${ph[0]}" aria-expanded="${isOpen}">${cv?`<span class="cover" style="background-image:url('${cv}')"></span>`:""}<span class="ph">Phase ${esc(ph[1])} · ${esc(p[0])}</span><b>${esc(ph[2])}</b><p>${esc(ph[3])}</p><span class="ct">${ph[4].length} lessons · ~${Math.round(mins/60)} h</span></button>`);
+      cards.push(`<button type="button" class="phase" data-ph="${ph[0]}" aria-expanded="${isOpen}">${cv?`<span class="cover" data-zbg="${cv}"></span>`:""}<span class="ph">Phase ${esc(ph[1])} · ${esc(p[0])}</span><b>${esc(ph[2])}</b><p>${esc(ph[3])}</p><span class="ct">${ph[4].length} lessons · ~${Math.round(mins/60)} h</span></button>`);
       if(isOpen)cards.push(`<div class="phase-open"><div class="zh-head"><h3>Phase ${esc(ph[1])} · ${esc(ph[2])}</h3><a href="#/lesson/${ph[4][0][0]}">Start this phase →</a></div><div class="llist">${ph[4].map(row).join("")}</div></div>`);
     })});
     g.innerHTML=cards.join("");
@@ -2091,11 +2113,11 @@ const Gal=(()=>{
     $("galKinds").innerHTML=kinds.map(k=>`<button type="button" data-k="${k[0]}" aria-pressed="${kind===k[0]}">${k[1]} · ${k[0]==="all"?I().filter(x=>x[6]!=="cover").length:I().filter(x=>x[6]===k[0]).length}</button>`).join("");
     $("galKinds").querySelectorAll("button").forEach(b=>b.onclick=()=>{kind=b.dataset.k;shown=36;render()});
     list=I().map((x,n)=>n).filter(n=>I()[n][6]!=="cover"&&(kind==="all"||I()[n][6]===kind));
-    $("gal").innerHTML=list.slice(0,shown).map(n=>{const x=I()[n];return `<button type="button" data-img="${n}" data-set="gal"><img src="images/${x[0]}" alt="${esc(cap(x))}" loading="lazy"${x[7]?` width="${x[7]}" height="${x[8]}"`:""}><span>${x[3]?`<b>${esc(x[3])}</b>`:""}${esc(x[4]||cap(x))}</span></button>`}).join("");
+    $("gal").innerHTML=list.slice(0,shown).map(n=>{const x=I()[n];return `<button type="button" data-img="${n}" data-set="gal"><img data-zimg="${x[0]}" alt="${esc(cap(x))}" loading="lazy"${x[7]?` width="${x[7]}" height="${x[8]}"`:""}><span>${x[3]?`<b>${esc(x[3])}</b>`:""}${esc(x[4]||cap(x))}</span></button>`}).join("");
     $("galMore").hidden=shown>=list.length;$("galMore").textContent=`Show more pictures (${list.length-shown} left)`;
   }
   $("galMore").onclick=()=>{shown+=36;render()};
-  function show(){const x=I()[lb[li]];$("lbxImg").src="images/"+x[0];$("lbxImg").alt=cap(x);
+  function show(){const x=I()[lb[li]];const li_=$("lbxImg");li_.removeAttribute("src");ZImg.url(x[0]).then(u=>li_.src=u).catch(()=>li_.src="images/"+x[0]);$("lbxImg").alt=cap(x);
     $("lbxCap").innerHTML=`<span>${esc(cap(x))}</span>${x[2]?`<a href="#/lesson/${x[2]}" data-close-lbx>Open lesson ${esc(x[3])} · ${esc(x[4])} →</a>`:""}<small style="opacity:.7">${li+1} / ${lb.length} · AI from Zero to Hero, CC BY 4.0</small>`}
   function openAt(n,set){lb=set;li=Math.max(0,set.indexOf(n));$("lbx").hidden=false;show();$("lbxX").focus()}
   const close=()=>{$("lbx").hidden=true};
@@ -2349,7 +2371,7 @@ const Reader=(()=>{
     head(m);side(m);foot(m);
     if(same&&$("rdBody").dataset.id===id)return;
     $("rdBody").dataset.id="";$("rdBody").innerHTML=`<p class="rd-load">Loading the lesson…</p>`;
-    getLesson(id).then(h=>{if(cur!==id)return;const b=$("rdBody");b.innerHTML=h;b.dataset.id=id;enhance(b)})
+    getLesson(id).then(h=>{if(cur!==id)return;const b=$("rdBody");b.innerHTML=h.replace(/\ssrc="images\//g,' data-zimg="');b.dataset.id=id;enhance(b)})
       .catch(()=>{if(cur===id)$("rdBody").innerHTML=`<p class="rd-load">This lesson couldn't load. Check your internet and refresh. (Teacher: make sure the <code>course</code> folder with <code>map.json</code> and the <code>part-NN.json</code> files is uploaded.)</p>`});
   }
   function close(){if(!cur)return;cur=null;$("reader").hidden=true;$("learnHub").hidden=false;document.title=baseTitle;Tip.hide()}

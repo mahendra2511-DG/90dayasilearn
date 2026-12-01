@@ -7,7 +7,7 @@ A static site: no build step. Files:
 |---|---|
 | `index.html` | The whole app: login, batch calendar, 12-week plan, tracker, library, gallery, AI tutor, admin dashboard |
 | `course-data.js` | Index of all 1,544 lessons of *AI from Zero to Hero* (for the Course library + search) |
-| `images.js` + `images/` | 398 diagrams and figures from the same course, with the lesson each one belongs to |
+| `images.js` + `imgpack/` | 398 diagrams and figures from the same course, packed into 9 files (`imgpack/pack-NN.json`), with the lesson each one belongs to. The old `images/` folder is no longer needed. |
 | `course/part-01.json` … `part-40.json` + `course/map.json` | All 1,544 lessons, bundled into 40 files, that students read **on this site** |
 | `course/figs.js` | The interactive figures used inside some lessons |
 | `glossary.js` | The AI dictionary: 3,888 words with one-line meanings |
