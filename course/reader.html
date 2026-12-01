@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* This page is shown inside the lesson reader of index.html; it only holds one lesson. */
+html,body{background:transparent!important;margin:0!important;padding:0!important;overflow:hidden}
+body::before{display:none!important}
+#main{padding:0!important;margin:0!important;max-width:none!important}
+.lesson-wrap{display:block!important;padding:0!important;margin:0!important}
+.lesson-col{max-width:none}
+article.module{padding:0!important;margin:0!important}
+.cx{cursor:help}
+.zh-tip{position:absolute;z-index:50;max-width:300px;padding:10px 12px;border-radius:10px;background:var(--ink);color:var(--bg);font:500 .86rem/1.45 var(--font-display);box-shadow:0 10px 30px rgba(0,0,0,.25);pointer-events:none}
+.zh-tip b{display:block;margin-bottom:2px}
+</style>
+</head>
+<body>
+<main id="main"><div class="lesson-wrap"><div class="lesson-col"><article class="module" id="art"></article></div></div></main>
+<script src="hljs.js"></script>
+</body>
+</html>
